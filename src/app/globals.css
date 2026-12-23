@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+:root {
+  --void: #050a1f;
+  --deck: #0c1640;
+  --line: #22337a;
+  --blue: #2f6bff;
+  --gold: #ffc928;
+  --leaf: #62c247;
+  --ink: #eef2ff;
+  --mute: #a7b3da;
+}
+
+@theme inline {
+  --color-void: var(--void);
+  --color-deck: var(--deck);
+  --color-line: var(--line);
+  --color-blue: var(--blue);
+  --color-gold: var(--gold);
+  --color-leaf: var(--leaf);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-sora), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--void);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--void);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+/* Visible focus rings for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* Subtle blue glow on hover/focus for interactive tiles */
+.bento-tile {
+  background-color: var(--deck);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bento-tile:hover,
+.bento-tile:focus-within {
+  border-color: var(--blue);
+  box-shadow: 0 0 24px -4px rgba(47, 107, 255, 0.22);
+}
+
+.bento-tile-sm {
+  background-color: var(--deck);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bento-tile-sm:hover,
+.bento-tile-sm:focus-within {
+  border-color: var(--blue);
+  box-shadow: 0 0 20px -4px rgba(47, 107, 255, 0.2);
+}

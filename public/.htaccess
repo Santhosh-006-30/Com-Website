@@ -1,0 +1,18 @@
+RewriteEngine On
+
+# Redirect explicit /index.html requests to / without looping DirectoryIndex
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^index\.html$ / [R=301,L]
+
+# Legacy HTML page 301 redirects
+RewriteRule ^about\.html$ /about/ [R=301,L,NC]
+RewriteRule ^It\.html$ /it-services/ [R=301,L,NC]
+RewriteRule ^Bpo\.html$ /bpo-kpo/ [R=301,L,NC]
+RewriteRule ^Place\.html$ /placement/ [R=301,L,NC]
+RewriteRule ^Intern\.html$ /programs/ [R=301,L,NC]
+RewriteRule ^crt\.html$ /programs/ [R=301,L,NC]
+RewriteRule ^client\.html$ / [R=301,L,NC]
+RewriteRule ^contact\.html$ /contact/ [R=301,L,NC]
+
+# Custom 404 page
+ErrorDocument 404 /404.html
